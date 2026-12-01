@@ -1,0 +1,12 @@
+# Entradas que deben existir en el .gitignore del equipo (agrega solo las que falten)
+target/
+config.properties
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+nbactions.xml
+*.class

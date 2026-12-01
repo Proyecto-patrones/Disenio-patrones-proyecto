@@ -56,3 +56,6 @@ Thumbs.db
 config.properties
 db.properties
 .env
+
+# Entradas que deben existir en el .gitignore del equipo
+nbproject/
