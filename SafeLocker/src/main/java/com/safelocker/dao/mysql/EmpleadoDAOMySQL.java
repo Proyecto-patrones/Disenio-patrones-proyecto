@@ -1,0 +1,129 @@
+package com.safelocker.dao.mysql;
+
+import com.safelocker.config.ConexionBD;
+import com.safelocker.dao.EmpleadoDAO;
+import com.safelocker.modelo.persona.Empleado;
+import com.safelocker.modelo.persona.EstadoPersona;
+import com.safelocker.modelo.persona.Persona;
+import com.safelocker.modelo.persona.Rol;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class EmpleadoDAOMySQL extends PersonaDAOMySQL implements EmpleadoDAO {
+
+    private static final String COLUMNAS =
+            "SELECT id, dni, nombres, apellidos, telefono, rol, estado, clave_hash FROM persona WHERE tipo = 'EMPLEADO'";
+
+    public EmpleadoDAOMySQL(ConexionBD conexionBD) {
+        super(conexionBD);
+    }
+
+    @Override
+    public long insertar(Persona persona) {
+        Empleado e = (Empleado) persona;   // este DAO solo guarda empleados
+        String sql = "INSERT INTO persona (dni, nombres, apellidos, telefono, tipo, rol, estado, clave_hash) "
+                + "VALUES (?,?,?,?,'EMPLEADO',?,?,?)";
+        try (Connection c = abrir(); PreparedStatement ps = preparar(c, sql)) {
+            ps.setString(1, e.getDni());
+            ps.setString(2, e.getNombres());
+            ps.setString(3, e.getApellidos());
+            ps.setString(4, e.getTelefono());
+            ps.setString(5, e.getRol().name());
+            ps.setString(6, e.getEstado().name());
+            ps.setString(7, e.getClaveHash());
+            return ejecutarInsercion(ps);
+        } catch (SQLException ex) {
+            throw error(ex);
+        }
+    }
+
+    @Override
+    public Optional<Empleado> buscarPorDni(String dni) {
+        return buscarUno(COLUMNAS + " AND dni = ?", dni);
+    }
+
+    @Override
+    public Optional<Empleado> buscarPorId(long id) {
+        return buscarUno(COLUMNAS + " AND id = ?", String.valueOf(id));
+    }
+
+    @Override
+    public List<Empleado> listar() {
+        String sql = COLUMNAS + " AND estado <> 'ELIMINADO' ORDER BY id";
+        try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            List<Empleado> lista = new ArrayList<>();
+            while (rs.next()) {
+                lista.add(mapear(rs));
+            }
+            return lista;
+        } catch (SQLException e) {
+            throw error(e);
+        }
+    }
+
+    @Override
+    public void actualizar(Empleado e) {
+        String sql = "UPDATE persona SET dni = ?, nombres = ?, apellidos = ?, telefono = ?, "
+                + "rol = ?, estado = ?, clave_hash = ? WHERE id = ? AND tipo = 'EMPLEADO'";
+        try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, e.getDni());
+            ps.setString(2, e.getNombres());
+            ps.setString(3, e.getApellidos());
+            ps.setString(4, e.getTelefono());
+            ps.setString(5, e.getRol().name());
+            ps.setString(6, e.getEstado().name());
+            ps.setString(7, e.getClaveHash());
+            ps.setLong(8, e.getId());
+            ps.executeUpdate();
+        } catch (SQLException ex) {
+            throw error(ex);
+        }
+    }
+
+    @Override
+    public void marcarEliminado(long id) {
+        String sql = "UPDATE persona SET estado = 'ELIMINADO' WHERE id = ? AND tipo = 'EMPLEADO'";
+        try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, id);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw error(e);
+        }
+    }
+
+    @Override
+    public boolean existeAdministradorActivo() {
+        String sql = "SELECT COUNT(*) FROM persona WHERE tipo = 'EMPLEADO' AND rol = 'ADMINISTRADOR' AND estado = 'ACTIVO'";
+        try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            rs.next();
+            return rs.getInt(1) > 0;
+        } catch (SQLException e) {
+            throw error(e);
+        }
+    }
+
+    private Optional<Empleado> buscarUno(String sql, String parametro) {
+        try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, parametro);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(mapear(rs)) : Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw error(e);
+        }
+    }
+
+    private Empleado mapear(ResultSet rs) throws SQLException {
+        return new Empleado(rs.getLong("id"), rs.getString("dni"), rs.getString("nombres"),
+                rs.getString("apellidos"), rs.getString("telefono"), Rol.valueOf(rs.getString("rol")),
+                EstadoPersona.valueOf(rs.getString("estado")), rs.getString("clave_hash"));
+    }
+}
