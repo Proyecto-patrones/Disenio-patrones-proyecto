@@ -1,6 +1,6 @@
 package com.locker.controlador;
 
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.servicio.ServicioEmpleados;
 import com.locker.vista.Mensajes;
 import com.locker.vista.PanelAdministracion;
@@ -9,9 +9,9 @@ public class ControladorAdministracion implements ControladorModulo {
 
     private final PanelAdministracion vista;
     private final ServicioEmpleados servicio;
-    private final Empleado usuario;
+    private final UsuarioSistema usuario;
 
-    public ControladorAdministracion(PanelAdministracion vista, ServicioEmpleados servicio, Empleado usuario) {
+    public ControladorAdministracion(PanelAdministracion vista, ServicioEmpleados servicio, UsuarioSistema usuario) {
         this.vista = vista;
         this.servicio = servicio;
         this.usuario = usuario;
