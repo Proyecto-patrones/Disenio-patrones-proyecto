@@ -4,6 +4,7 @@ import com.locker.config.ConexionBD;
 import com.locker.dao.EmpleadoDAO;
 import com.locker.modelo.persona.Administrador;
 import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.modelo.persona.EstadoPersona;
 import com.locker.modelo.persona.Persona;
 import com.locker.modelo.persona.Rol;
@@ -27,7 +28,7 @@ public class EmpleadoDAOMySQL extends PersonaDAOMySQL implements EmpleadoDAO {
 
     @Override
     public long insertar(Persona persona) {
-        Empleado e = (Empleado) persona;
+        UsuarioSistema e = (UsuarioSistema) persona;
         String sql = "INSERT INTO persona (dni, nombres, apellidos, telefono, tipo, rol, estado, clave_hash) "
                 + "VALUES (?,?,?,?,'EMPLEADO',?,?,?)";
         try (Connection c = abrir(); PreparedStatement ps = preparar(c, sql)) {
@@ -45,21 +46,21 @@ public class EmpleadoDAOMySQL extends PersonaDAOMySQL implements EmpleadoDAO {
     }
 
     @Override
-    public Optional<Empleado> buscarPorDni(String dni) {
+    public Optional<UsuarioSistema> buscarPorDni(String dni) {
         return buscarUno(COLUMNAS + " AND dni = ?", dni);
     }
 
     @Override
-    public Optional<Empleado> buscarPorId(long id) {
+    public Optional<UsuarioSistema> buscarPorId(long id) {
         return buscarUno(COLUMNAS + " AND id = ?", String.valueOf(id));
     }
 
     @Override
-    public List<Empleado> listar() {
+    public List<UsuarioSistema> listar() {
         String sql = COLUMNAS + " AND estado <> 'ELIMINADO' ORDER BY id";
         try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-            List<Empleado> lista = new ArrayList<>();
+            List<UsuarioSistema> lista = new ArrayList<>();
             while (rs.next()) {
                 lista.add(mapear(rs));
             }
@@ -70,7 +71,7 @@ public class EmpleadoDAOMySQL extends PersonaDAOMySQL implements EmpleadoDAO {
     }
 
     @Override
-    public void actualizar(Empleado e) {
+    public void actualizar(UsuarioSistema e) {
         String sql = "UPDATE persona SET dni = ?, nombres = ?, apellidos = ?, telefono = ?, "
                 + "rol = ?, estado = ?, clave_hash = ? WHERE id = ? AND tipo = 'EMPLEADO'";
         try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -111,7 +112,7 @@ public class EmpleadoDAOMySQL extends PersonaDAOMySQL implements EmpleadoDAO {
         }
     }
 
-    private Optional<Empleado> buscarUno(String sql, String parametro) {
+    private Optional<UsuarioSistema> buscarUno(String sql, String parametro) {
         try (Connection c = abrir(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, parametro);
             try (ResultSet rs = ps.executeQuery()) {
@@ -122,7 +123,7 @@ public class EmpleadoDAOMySQL extends PersonaDAOMySQL implements EmpleadoDAO {
         }
     }
 
-    private Empleado mapear(ResultSet rs) throws SQLException {
+    private UsuarioSistema mapear(ResultSet rs) throws SQLException {
         long id = rs.getLong("id");
         String dni = rs.getString("dni");
         String nombres = rs.getString("nombres");
@@ -133,6 +134,6 @@ public class EmpleadoDAOMySQL extends PersonaDAOMySQL implements EmpleadoDAO {
         if (Rol.valueOf(rs.getString("rol")) == Rol.ADMINISTRADOR) {
             return new Administrador(id, dni, nombres, apellidos, telefono, estado, claveHash);
         }
-        return new Empleado(id, dni, nombres, apellidos, telefono, Rol.EMPLEADO, estado, claveHash);
+        return new Empleado(id, dni, nombres, apellidos, telefono, estado, claveHash);
     }
 }

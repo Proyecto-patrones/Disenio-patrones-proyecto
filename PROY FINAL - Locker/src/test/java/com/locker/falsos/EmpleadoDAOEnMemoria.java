@@ -2,8 +2,9 @@ package com.locker.falsos;
 
 import com.locker.modelo.persona.Persona;
 import com.locker.dao.EmpleadoDAO;
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.modelo.persona.EstadoPersona;
+import com.locker.modelo.persona.PersonaBase;
 import com.locker.modelo.persona.Rol;
 
 import java.util.ArrayList;
@@ -12,12 +13,12 @@ import java.util.Optional;
 
 public class EmpleadoDAOEnMemoria implements EmpleadoDAO {
 
-    private final List<Empleado> empleados = new ArrayList<>();
+    private final List<UsuarioSistema> empleados = new ArrayList<>();
     private long siguienteId = 1;
 
     @Override
     public long insertar(Persona persona) {
-        Empleado empleado = (Empleado) persona;
+        UsuarioSistema empleado = (UsuarioSistema) persona;
         empleado.setId(siguienteId++);
         empleados.add(empleado);
         return empleado.getId();
@@ -30,28 +31,28 @@ public class EmpleadoDAOEnMemoria implements EmpleadoDAO {
     }
 
     @Override
-    public Optional<Empleado> buscarPorDni(String dni) {
+    public Optional<UsuarioSistema> buscarPorDni(String dni) {
         return empleados.stream().filter(e -> e.getDni().equals(dni)).findFirst();
     }
 
     @Override
-    public Optional<Empleado> buscarPorId(long id) {
+    public Optional<UsuarioSistema> buscarPorId(long id) {
         return empleados.stream().filter(e -> e.getId() == id).findFirst();
     }
 
     @Override
-    public List<Empleado> listar() {
+    public List<UsuarioSistema> listar() {
         return empleados.stream().filter(e -> e.getEstado() != EstadoPersona.ELIMINADO).toList();
     }
 
     @Override
-    public void actualizar(Empleado empleado) {
+    public void actualizar(UsuarioSistema empleado) {
         empleados.replaceAll(e -> e.getId() == empleado.getId() ? empleado : e);
     }
 
     @Override
     public void marcarEliminado(long id) {
-        buscarPorId(id).ifPresent(e -> e.setEstado(EstadoPersona.ELIMINADO));
+        buscarPorId(id).ifPresent(e -> ((PersonaBase) e).setEstado(EstadoPersona.ELIMINADO));
     }
 
     @Override

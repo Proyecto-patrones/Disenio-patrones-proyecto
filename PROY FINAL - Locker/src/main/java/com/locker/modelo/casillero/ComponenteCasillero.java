@@ -1,6 +1,6 @@
 package com.locker.modelo.casillero;
 
-// Composite: componente (como ElementoSistema)
+// Composite: componente (como ElementoSistema). Lo implementan Casillero (hoja), Zona y Sede (compuestos)
 public interface ComponenteCasillero {
 
     String getNombre();

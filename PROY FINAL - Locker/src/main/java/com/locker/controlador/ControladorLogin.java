@@ -1,6 +1,6 @@
 package com.locker.controlador;
 
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.servicio.ServicioAutenticacion;
 import com.locker.vista.Mensajes;
 import com.locker.vista.VentanaLogin;
@@ -11,9 +11,9 @@ public class ControladorLogin {
 
     private final VentanaLogin vista;
     private final ServicioAutenticacion autenticacion;
-    private final Consumer<Empleado> alIngresar;
+    private final Consumer<UsuarioSistema> alIngresar;
 
-    public ControladorLogin(VentanaLogin vista, ServicioAutenticacion autenticacion, Consumer<Empleado> alIngresar) {
+    public ControladorLogin(VentanaLogin vista, ServicioAutenticacion autenticacion, Consumer<UsuarioSistema> alIngresar) {
         this.vista = vista;
         this.autenticacion = autenticacion;
         this.alIngresar = alIngresar;
@@ -21,7 +21,7 @@ public class ControladorLogin {
     }
 
     private void iniciarSesion() {
-        Empleado[] ingresado = new Empleado[1];
+        UsuarioSistema[] ingresado = new UsuarioSistema[1];
         boolean correcto = Mensajes.proteger(vista,
                 () -> ingresado[0] = autenticacion.autenticar(vista.getDni(), vista.getClave()));
         if (correcto) {
