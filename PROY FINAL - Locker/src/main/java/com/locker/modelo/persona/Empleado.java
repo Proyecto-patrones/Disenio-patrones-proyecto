@@ -1,24 +1,28 @@
 package com.locker.modelo.persona;
 
-// Factory Method: producto concreto
-public class Empleado extends PersonaBase {
+// Factory Method: producto concreto (como Camion: implementa el producto, no hereda de otro producto)
+public class Empleado extends PersonaBase implements UsuarioSistema {
 
-    private final Rol rol;
     private String claveHash;
 
     public Empleado(long id, String dni, String nombres, String apellidos, String telefono,
-                    Rol rol, EstadoPersona estado, String claveHash) {
+                    EstadoPersona estado, String claveHash) {
         super(id, dni, nombres, apellidos, telefono, estado);
-        this.rol = rol;
         this.claveHash = claveHash;
     }
 
     @Override
     public String getTipo() { return "EMPLEADO"; }
 
-    public boolean esAdministrador() { return rol == Rol.ADMINISTRADOR; }
+    @Override
+    public Rol getRol() { return Rol.EMPLEADO; }
 
-    public Rol getRol() { return rol; }
+    @Override
+    public boolean esAdministrador() { return false; }
+
+    @Override
     public String getClaveHash() { return claveHash; }
+
+    @Override
     public void setClaveHash(String claveHash) { this.claveHash = claveHash; }
 }

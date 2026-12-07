@@ -33,7 +33,7 @@ public final class Estilo {
     public static final Color CASILLERO_DISPONIBLE = new Color(0x43A047);
     public static final Color CASILLERO_PENDIENTE = new Color(0xF28A1B);
     public static final Color CASILLERO_OCUPADO = new Color(0x7A7A7A);
-    public static final Color CASILLERO_ATRASADO = MORADO;
+    public static final Color CASILLERO_ATRASADO = ROJO;
     public static final Color CASILLERO_SELECCIONADO = new Color(0x2F5FE0);
 
     private static final Map<String, Color[]> COLORES_ESTADO = Map.of(

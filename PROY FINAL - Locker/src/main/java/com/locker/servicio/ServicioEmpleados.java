@@ -4,7 +4,7 @@ import com.locker.dao.EmpleadoDAO;
 import com.locker.dao.ReservaDAO;
 import com.locker.excepcion.NegocioException;
 import com.locker.modelo.persona.DatosPersona;
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.modelo.persona.EstadoPersona;
 import com.locker.modelo.persona.Rol;
 import com.locker.modelo.registro.Registro;
@@ -25,7 +25,7 @@ public class ServicioEmpleados {
         this.registros = registros;
     }
 
-    public List<Empleado> listar() {
+    public List<UsuarioSistema> listar() {
         return empleadoDAO.listar();
     }
 
@@ -34,7 +34,7 @@ public class ServicioEmpleados {
     }
 
     public void actualizar(long id, DatosPersona datos, long idSolicitante) {
-        Empleado empleado = empleadoDAO.buscarPorId(id)
+        UsuarioSistema empleado = empleadoDAO.buscarPorId(id)
                 .orElseThrow(() -> new NegocioException("El empleado seleccionado ya no existe."));
         Registro registro = registros.get(datos.rol);
         registro.validar(datos, id);
@@ -44,7 +44,7 @@ public class ServicioEmpleados {
             throw new NegocioException("No puedes inactivar tu propio usuario ni quitarte el rol de administrador.");
         }
         // la fábrica del rol elegido crea el empleado actualizado
-        Empleado actualizado = (Empleado) registro.crearPersona(datos);
+        UsuarioSistema actualizado = (UsuarioSistema) registro.crearPersona(datos);
         actualizado.setId(id);
         if (datos.clave.isEmpty()) {
             actualizado.setClaveHash(empleado.getClaveHash());

@@ -27,7 +27,7 @@ import com.locker.excepcion.AccesoDatosException;
 import com.locker.excepcion.NegocioException;
 import com.locker.modelo.notificacion.NotificadorReservas;
 import com.locker.modelo.persona.DatosPersona;
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.modelo.persona.Rol;
 import com.locker.modelo.registro.Registro;
 import com.locker.modelo.registro.RegistroAdministrador;
@@ -143,7 +143,7 @@ public class Aplicacion {
         ventana.setVisible(true);
     }
 
-    private void abrirSistema(Empleado usuario) {
+    private void abrirSistema(UsuarioSistema usuario) {
         VentanaPrincipal ventana = new VentanaPrincipal(usuario.esAdministrador());
         PanelInicio inicio = new PanelInicio();
         PanelReservar reservar = new PanelReservar();

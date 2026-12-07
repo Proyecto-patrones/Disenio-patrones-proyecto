@@ -4,7 +4,7 @@ import com.locker.modelo.casillero.Sede;
 import com.locker.modelo.casillero.Zona;
 import com.locker.modelo.notificacion.EscuchaEnvio;
 import com.locker.modelo.persona.Alumno;
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.excepcion.NegocioException;
 import com.locker.servicio.ReservaFacade;
 import com.locker.vista.Mensajes;
@@ -19,7 +19,7 @@ public class ControladorReservar implements ControladorModulo, EscuchaEnvio {
 
     private final PanelReservar vista;
     private final ReservaFacade facade;
-    private final Empleado usuario;
+    private final UsuarioSistema usuario;
 
     private Alumno alumnoConsultado;
     private LocalDateTime inicioConsultado;
@@ -27,7 +27,7 @@ public class ControladorReservar implements ControladorModulo, EscuchaEnvio {
     private Zona zonaConsultada;
     private boolean zonasCargadas;
 
-    public ControladorReservar(PanelReservar vista, ReservaFacade facade, Empleado usuario) {
+    public ControladorReservar(PanelReservar vista, ReservaFacade facade, UsuarioSistema usuario) {
         this.vista = vista;
         this.facade = facade;
         this.usuario = usuario;

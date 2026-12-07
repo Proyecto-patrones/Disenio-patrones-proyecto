@@ -41,7 +41,7 @@ class FactoryMethodTest {
         Empleado empleado = (Empleado) registroEmpleado.registrar(datos());
         assertEquals("EMPLEADO", empleado.getTipo());
         assertEquals(Rol.EMPLEADO, empleado.getRol());
-        assertFalse(empleado instanceof Administrador);
+        assertNotEquals(Administrador.class, empleado.getClass());
         assertFalse(empleado.esAdministrador());
         assertTrue(!empleado.getClaveHash().contains("clave-segura-1"), "la clave no se guarda en claro");
     }

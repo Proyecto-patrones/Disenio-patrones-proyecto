@@ -4,6 +4,7 @@ import com.locker.servicio.ServicioAutenticacion;
 import com.locker.servicio.ServicioClaves;
 import com.locker.excepcion.AutenticacionException;
 import com.locker.falsos.EmpleadoDAOEnMemoria;
+import com.locker.modelo.persona.Administrador;
 import com.locker.modelo.persona.Empleado;
 import com.locker.modelo.persona.EstadoPersona;
 import com.locker.modelo.persona.Rol;
@@ -24,10 +25,10 @@ class ClavesYLoginTest {
 
     @BeforeEach
     void preparar() {
-        dao.insertar(new Empleado(0, "12345678", "Luque", "Serna", "999999999",
-                Rol.ADMINISTRADOR, EstadoPersona.ACTIVO, claves.generarHash("clave-segura-1")));
+        dao.insertar(new Administrador(0, "12345678", "Luque", "Serna", "999999999",
+                EstadoPersona.ACTIVO, claves.generarHash("clave-segura-1")));
         dao.insertar(new Empleado(0, "87654321", "Diego", "Ayay", "988888888",
-                Rol.EMPLEADO, EstadoPersona.INACTIVO, claves.generarHash("otra-clave-9")));
+                EstadoPersona.INACTIVO, claves.generarHash("otra-clave-9")));
     }
 
     @Test

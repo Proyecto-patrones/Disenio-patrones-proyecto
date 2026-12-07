@@ -54,7 +54,7 @@ public class Reserva {
 
     public void actualizarPorTiempo(LocalDateTime ahora) { estado.actualizarPorTiempo(this, ahora); }
 
-    public void setEstado(EstadoReserva nuevo) {    // transición
+    void setEstado(EstadoReserva nuevo) {    // transición (sin modificador: visible solo en el paquete, para que los estados la llamen)
         System.out.println("Reserva " + alumno.getCodigoEstudiante() + ": " + estado.nombre()
                 + " -> " + nuevo.nombre());
         this.estado = nuevo;

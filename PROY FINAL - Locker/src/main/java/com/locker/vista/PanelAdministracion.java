@@ -1,7 +1,7 @@
 package com.locker.vista;
 
 import com.locker.modelo.persona.DatosPersona;
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.modelo.persona.EstadoPersona;
 import com.locker.modelo.persona.Rol;
 import com.locker.vista.componentes.BotonColor;
@@ -51,7 +51,7 @@ public class PanelAdministracion extends JPanel {
     private final BotonColor eliminar = new BotonColor("Eliminar", Estilo.ROJO);
     private final BotonColor actualizar = new BotonColor("Actualizar", Estilo.GRIS_BOTON);
     private final JLabel ayudaClave = Estilo.conFuente(new JLabel(" "), Estilo.fuente(11f), Estilo.TEXTO_SUAVE);
-    private List<Empleado> empleados = List.of();
+    private List<UsuarioSistema> empleados = List.of();
 
     public PanelAdministracion() {
         super(new BorderLayout(0, 14));
@@ -168,10 +168,10 @@ public class PanelAdministracion extends JPanel {
         usuario.setText("Administrador(a): " + nombreCompleto);
     }
 
-    public void mostrarEmpleados(List<Empleado> lista) {
+    public void mostrarEmpleados(List<UsuarioSistema> lista) {
         this.empleados = lista;
         modelo.setRowCount(0);
-        for (Empleado e : lista) {
+        for (UsuarioSistema e : lista) {
             modelo.addRow(new Object[]{e.getId(), e.getDni(), e.getNombres(), e.getApellidos(),
                     e.getRol().name(), e.getEstado().name()});
         }
@@ -194,7 +194,7 @@ public class PanelAdministracion extends JPanel {
         return fila < 0 ? -1 : empleados.get(tabla.convertRowIndexToModel(fila)).getId();
     }
 
-    private void cargarFormulario(Empleado e) {
+    private void cargarFormulario(UsuarioSistema e) {
         dni.setText(e.getDni());
         nombres.setText(e.getNombres());
         apellidos.setText(e.getApellidos());

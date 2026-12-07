@@ -1,6 +1,6 @@
 package com.locker.controlador;
 
-import com.locker.modelo.persona.Empleado;
+import com.locker.modelo.persona.UsuarioSistema;
 import com.locker.modelo.reserva.ConsultaReservas;
 import com.locker.modelo.reserva.Reserva;
 import com.locker.servicio.Paginador;
@@ -20,13 +20,13 @@ public class ControladorInicio implements ControladorModulo {
 
     private final PanelInicio vista;
     private final ReservaFacade facade;
-    private final Empleado usuario;
+    private final UsuarioSistema usuario;
 
     private ConsultaReservas consulta;
     private Paginador<Reserva> paginador = new Paginador<>(List.of(), TAMANO_PAGINA);
     private int paginaActual = 1;
 
-    public ControladorInicio(PanelInicio vista, ReservaFacade facade, Empleado usuario) {
+    public ControladorInicio(PanelInicio vista, ReservaFacade facade, UsuarioSistema usuario) {
         this.vista = vista;
         this.facade = facade;
         this.usuario = usuario;
