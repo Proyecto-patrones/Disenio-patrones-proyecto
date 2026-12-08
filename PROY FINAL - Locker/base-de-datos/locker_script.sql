@@ -75,10 +75,10 @@ INSERT INTO zona (id, sede_id, nombre, filas, columnas) VALUES
 
 -- Alumnos (el primero es Jorge Pérez, alumno de prueba)
 INSERT INTO persona (codigo_estudiante, dni, nombres, apellidos, telefono, correo_universitario, tipo, carrera_area, estado) VALUES
-('U24243715 ','73456789','Darwin','Alvarado Borja','987654321','U24243715 @utp.edu.pe','ALUMNO','Ingeniería de Sistemas e Informática','ACTIVO'),
+('U24243715','73456789','Darwin','Alvarado Borja','987654321','U24243715@utp.edu.pe','ALUMNO','Ingeniería de Sistemas e Informática','ACTIVO'),
 ('U24310656','71234567','Diego Alvaro','Ayay Palomino','912345678','U24310656@utp.edu.pe','ALUMNO','Ingeniería de Software','ACTIVO'),
-('U23210732 ','43828279','Bryan Alexander','Luque Serna','997395813','U23210732@utp.edu.pe','ALUMNO','Ingeniería de Software','ACTIVO'),
-('U23261595 ','40101577','Seiberth Allen','Pablo Barrueta','984466403','U23261595 @utp.edu.pe','ALUMNO','Ingeniería de Sistemas e Informática','ACTIVO'),
+('U23210732','43828279','Bryan Alexander','Luque Serna','997395813','U23210732@utp.edu.pe','ALUMNO','Ingeniería de Software','ACTIVO'),
+('U23261595','40101577','Seiberth Allen','Pablo Barrueta','984466403','U23261595 @utp.edu.pe','ALUMNO','Ingeniería de Sistemas e Informática','ACTIVO'),
 ('U24244576','78905894','Brayan Anderson','Uriarte Chacón','926987457','U24244576@utp.edu.pe','ALUMNO','Ingeniería de Sistemas e Informática','ACTIVO'),
 ('U25211874','52508282','José Andres','Rojas Huamán','946387089','U25211874@utp.edu.pe','ALUMNO','Ingeniería Industrial','ACTIVO'),
 ('U25922988','79463102','Alejandra','Gutiérrez Cueva','917470894','U25922988@utp.edu.pe','ALUMNO','Ingeniería Industrial','ACTIVO'),
