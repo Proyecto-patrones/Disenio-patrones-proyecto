@@ -39,7 +39,8 @@ public final class Estilo {
     private static final Map<String, Color[]> COLORES_ESTADO = Map.of(
             "PENDIENTE", new Color[]{new Color(0xFDE7C7), new Color(0xC2620A)},
             "ACTIVA", new Color[]{new Color(0xDDF1DE), new Color(0x2E7D32)},
-            "TIEMPO_CUMPLIDO", new Color[]{new Color(0xEADFFB), new Color(0x6A3FD6)},
+            // Color antiguo (Blanco-Morado): "TIEMPO_CUMPLIDO", new Color[]{new Color(0xEADFFB), new Color(0x6A3FD6)},
+            "TIEMPO_CUMPLIDO", new Color[]{new Color(0xFBDADD), new Color(0xC62828)},
             "FINALIZADA", new Color[]{new Color(0xDCE7FB), new Color(0x1F4FB5)},
             "CANCELADA", new Color[]{new Color(0xFBDADD), new Color(0xC62828)});
 
