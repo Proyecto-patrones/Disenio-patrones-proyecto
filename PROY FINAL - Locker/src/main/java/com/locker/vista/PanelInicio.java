@@ -43,7 +43,7 @@ public class PanelInicio extends JPanel {
     private final JLabel fecha = Estilo.conFuente(new JLabel("", SwingConstants.CENTER), Estilo.negrita(16f), Estilo.TEXTO);
     private final JLabel pendientes = numero(new Color(0xF28A1B));
     private final JLabel activas = numero(new Color(0x2E9E3E));
-    private final JLabel atrasadas = numero(new Color(0x6A3FD6));
+    private final JLabel atrasadas = numero(Estilo.ROJO);
     private final DefaultTableModel modelo = new DefaultTableModel(new String[]{"N°", "Hora", "Duración", "Estudiante", "Casillero", "Estado"}, 0) {
         @Override
         public boolean isCellEditable(int fila, int columna) { return false; }
@@ -93,7 +93,7 @@ public class PanelInicio extends JPanel {
         resumen.setOpaque(false);
         resumen.add(tarjetaResumen("Reservas<br>Pendientes", pendientes, Iconos.lista(40, new Color(0xF28A1B))));
         resumen.add(tarjetaResumen("Reservas<br>Activas", activas, Iconos.activas(40, new Color(0x2E9E3E))));
-        resumen.add(tarjetaResumen("Reservas<br>Atrasadas", atrasadas, Iconos.calendario(40, new Color(0x6A3FD6))));
+        resumen.add(tarjetaResumen("Reservas<br>Atrasadas", atrasadas, Iconos.calendario(40, Estilo.ROJO)));
 
         JPanel arriba = new JPanel(new BorderLayout(0, 12));
         arriba.setOpaque(false);
